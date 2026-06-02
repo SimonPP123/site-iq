@@ -170,7 +170,12 @@ jobs:
       - name: Setup Supabase CLI
         uses: supabase/setup-cli@v2
         with:
-          version: latest
+          # Pinned, not `latest`: resolving "latest" queries the GitHub releases API unauthenticated
+          # (60 req/hr per IP, shared across runners) and intermittently fails this REQUIRED job with
+          # "Failed to resolve latest Supabase CLI release: rate limit exceeded" - which reds all of CI
+          # for an unrelated PR. A pinned version downloads the asset directly with no list/resolve call.
+          # Bump deliberately when a migration needs a newer CLI.
+          version: 2.104.0
 
       - name: Start local stack
         run: supabase start
