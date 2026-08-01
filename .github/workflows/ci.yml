@@ -168,7 +168,7 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Setup Supabase CLI
-        uses: supabase/setup-cli@v2
+        uses: supabase/setup-cli@v3
         with:
           # Pinned, not `latest`: resolving "latest" queries the GitHub releases API unauthenticated
           # (60 req/hr per IP, shared across runners) and intermittently fails this REQUIRED job with
